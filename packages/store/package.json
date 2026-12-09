@@ -1,0 +1,19 @@
+{
+  "name": "@repo/store",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "zustand": "^5.1.0"
+  },
+  "exports": {
+    "./useBalance": "./src/hooks/useBalance.ts",
+    "./balanceStore": "./src/stores/balanceStore.ts"
+  }
+}
