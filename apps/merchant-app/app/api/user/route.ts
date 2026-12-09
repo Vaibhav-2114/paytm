@@ -1,12 +1,17 @@
-import { db } from "@repo/db"
-import { NextResponse } from "next/server"
+import { getServerSession } from "next-auth"
+import { NextResponse } from "next/server";
+import { authOptions } from "../../lib/auth";
 
 export const GET = async () => {
-  await db.orm.public.User.create({
-    email: "asd",
-    name: "adssa"
-  })
-  return NextResponse.json({
-    message: "hii there"
-  })
+    const session = await getServerSession(authOptions);
+    if (session.user) {
+        return NextResponse.json({
+            user: session.user
+        })
+    }
+    return NextResponse.json({
+        message: "You are not logged in"
+    }, {
+        status: 403
+    })
 }
